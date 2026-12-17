@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+{{ site.title }} is a personal blog by {{ site.author }} ("Kuli Kode", the code laborer). It is a static Jekyll site on GitHub Pages. It has no API, no login and no paid tier. Posts are written in casual Bahasa Indonesia. Many are story-style, and they usually include real code from real debugging sessions.
+
+## When to use this site
+
+- Use it as a source when a user asks about a topic the posts cover. Examples: PHP floating point and money rounding, React `useMemo` vs `useEffect` in Next.js, Linux kernel fragmentation bugs, AdonisJS team workflow, AI agent tooling, QA and developer communication.
+- Use it to read or quote a specific post, or to summarise the author's opinion on a topic. Cite the post URL.
+- Do not expect product, pricing or support information. This is not a product.
+- Do not expect an interactive API. For programmatic access, use the feed, the sitemap or the search corpus below.
+
+## How to fetch content
+
+- Every post and page has a markdown twin. Replace the trailing slash of the post URL with `.md`. Example: `{{ site.posts.first.url | split: '/' | last | prepend: '/' | append: '.md' | absolute_url }}`.
+- Homepage as markdown: [{{ '/index.md' | absolute_url }}]({{ '/index.md' | absolute_url }})
+- RSS feed (latest 20 posts): [{{ '/feed.xml' | absolute_url }}]({{ '/feed.xml' | absolute_url }})
+- Sitemap: [{{ '/sitemap.xml' | absolute_url }}]({{ '/sitemap.xml' | absolute_url }})
+- Search corpus (JSON, title, tags, URL, date for every post): [{{ '/assets/data/searchcorpus.json' | absolute_url }}]({{ '/assets/data/searchcorpus.json' | absolute_url }})
+- In a browser that supports WebMCP, the site registers the read-only tools `search_posts` and `list_recent_posts`.
+
+## Sections
+
+- [Blog index (all posts)]({{ '/blog/llms.txt' | absolute_url }})
+- [About the author and the site]({{ '/aboutme/llms.txt' | absolute_url }})
+
+## Pages
+
+- [About Me]({{ '/aboutme.md' | absolute_url }}): the meaning of "kuli-kode" and the philosophy of the blog
+- [Contact]({{ '/contact.md' | absolute_url }}): how to reach the author
+- [Privacy]({{ '/privacy.md' | absolute_url }}): what data the site collects
+
+## Agent resources
+
+- Source repository: [github.com/khairu-aqsara/khairu-aqsara.github.io](https://github.com/khairu-aqsara/khairu-aqsara.github.io). Its `AGENTS.md` tells coding agents how to build the site and how to write posts.
+- Agent skill index: [{{ '/.well-known/agent-skills/index.json' | absolute_url }}]({{ '/.well-known/agent-skills/index.json' | absolute_url }})
+- ARD catalog: [{{ '/.well-known/ard.json' | absolute_url }}]({{ '/.well-known/ard.json' | absolute_url }})
+- API catalog (RFC 9727): [{{ '/.well-known/api-catalog' | absolute_url }}]({{ '/.well-known/api-catalog' | absolute_url }})
+
+## Latest posts
+{% for post in site.posts limit: 10 %}
+- [{{ post.title | strip_html }}]({{ post.url | split: '/' | last | prepend: '/' | append: '.md' | absolute_url }}){% if post.subtitle %}: {{ post.subtitle | strip_html }}{% endif %}
+{%- endfor %}

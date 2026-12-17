@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "kuli-kode (wenkhairu)",
+    "identifier": "kulikode.is-a.dev"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kulikode.is-a.dev:skill/read-kulikode-blog",
+      "displayName": "read-kulikode-blog",
+      "type": "application/agent-skills+md",
+      "url": "https://kulikode.is-a.dev/.well-known/agent-skills/read-kulikode-blog/SKILL.md",
+      "description": "Find, read and cite posts from the kuli-kode developer blog (Indonesian). Read-only: llms.txt, markdown twins, RSS feed and a JSON search corpus.",
+      "version": "1.0.0",
+      "tags": ["blog", "indonesian", "software-engineering", "moodle", "php", "security"],
+      "representativeQueries": [
+        "find a blog post about PHP floating point money bugs",
+        "summarise the kuli-kode post about useMemo vs useEffect in Next.js",
+        "what has kulikode.is-a.dev written about Linux kernel vulnerabilities",
+        "list the newest posts on kuli-kode"
+      ]
+    }
+  ]
+}

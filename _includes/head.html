@@ -58,6 +58,9 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
   {% endif %}
 
+  {% include agent-links.html %}
+  {% include structured-data.html %}
+
   {% include gtag.html %}
   {% include gtm_head.html %}
   {% include google_analytics.html %}
@@ -115,6 +118,8 @@
       {{ page.thumbnail-img }}
     {%- elsif site.avatar -%}
       {{ site.avatar }}
+    {%- elsif site.share-img -%}
+      {{ site.share-img }}
     {% endif %}
   {%- endcapture -%}
   {%- assign img=img | strip -%}
@@ -140,7 +145,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url | strip_index }}">
   {% endif %}
 
-  {% if img != "" and img != site.avatar %}
+  {% if img != "" and img != site.avatar and img != site.share-img %}
   <meta name="twitter:card" content="summary_large_image">
   {% else %}
   <meta name="twitter:card" content="summary">

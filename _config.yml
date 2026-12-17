@@ -125,6 +125,12 @@ edit_page_button: true
 # See https://github.com/daattali/beautiful-jekyll/issues/765 to understand the issue this setting can solve
 navbar-var-length: false
 
+# Default image for og:image / twitter:image when a page has no share-img or cover-img
+share-img: "/assets/img/avatar-icon.png"
+
+# Site description used in JSON-LD, llms.txt and markdown twins
+description: "Personal blog of a Moodle and web developer, written in casual Bahasa Indonesia: software engineering, security and developer life, told through the stories of three siblings."
+
 # The keywords to associate with your website, for SEO purposes
 #keywords: "my,list,of,keywords"
 
@@ -161,8 +167,8 @@ site-css:
   - "/assets/css/custom-styles.css"
 
 # If you have common JavaScript files that should be included in every page, list them here
-#site-js:
-#  - "/assets/js/custom-script.js"
+site-js:
+  - "/assets/js/webmcp.js"
 
 #################################
 # --- Web Analytics Section --- #
@@ -293,6 +299,9 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+
+include:
+  - .well-known
 
 plugins:
   - jekyll-paginate

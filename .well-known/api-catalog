@@ -1,0 +1,16 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://kulikode.is-a.dev/",
+      "service-doc": [
+        { "href": "https://kulikode.is-a.dev/llms.txt", "type": "text/plain", "title": "How to read this site" }
+      ],
+      "item": [
+        { "href": "https://kulikode.is-a.dev/feed.xml", "type": "application/rss+xml", "title": "RSS feed, latest 20 posts" },
+        { "href": "https://kulikode.is-a.dev/assets/data/searchcorpus.json", "type": "application/json", "title": "Search corpus: title, tags, URL and date of every post" },
+        { "href": "https://kulikode.is-a.dev/sitemap.xml", "type": "application/xml", "title": "Sitemap" },
+        { "href": "https://kulikode.is-a.dev/index.md", "type": "text/markdown", "title": "Homepage as markdown" }
+      ]
+    }
+  ]
+}

@@ -48,3 +48,18 @@ All posts live in `_posts/` as `YYYY-MM-DD-title.md`. Required:
 | `_data/ui-text.yml` | UI text translations |
 | `aboutme.md` | About page |
 | `index.html` | Homepage (layout: home) |
+
+## Agent-readiness files
+
+Added for the orank scan. Do not delete them when cleaning up.
+
+| Path | Purpose |
+|---|---|
+| `llms.txt`, `blog/llms.txt`, `aboutme/llms.txt` | Liquid pages. They list posts automatically. |
+| `index-md.txt` | Homepage markdown twin, served at `/index.md`. |
+| `_plugins/markdown_twins.rb` | After each build, writes `<post-slug>.md` and `<page>.md` next to the HTML. |
+| `_agent-skills/<name>/SKILL.md` | Skill source. `_plugins/agent_skills.rb` copies it to `/.well-known/agent-skills/` and builds `index.json` with the SHA-256 digest. |
+| `.well-known/ard.json`, `ai-catalog.json`, `api-catalog` | Static discovery files. Keep `ard.json` and `ai-catalog.json` identical. |
+| `_includes/structured-data.html`, `_includes/agent-links.html` | JSON-LD and `<link rel>` tags in `<head>`. |
+| `assets/js/webmcp.js` | Registers read-only WebMCP tools `search_posts` and `list_recent_posts`. |
+| `robots.txt`, `schemamap.xml` | Crawler hints. |

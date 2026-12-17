@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /blog/llms.txt
+sitemap: false
+---
+# {{ site.title }}: all posts
+
+> Index of every post on {{ site.title }}, newest first. Posts are in casual Bahasa Indonesia. Each link is the markdown twin of the post. The HTML page is at the same address without `.md` and with a trailing slash.
+
+Back to the main index: [{{ '/llms.txt' | absolute_url }}]({{ '/llms.txt' | absolute_url }})
+
+## Posts
+{% for post in site.posts %}
+- [{{ post.title | strip_html }}]({{ post.url | split: '/' | last | prepend: '/' | append: '.md' | absolute_url }}) ({{ post.date | date: "%Y-%m-%d" }}){% if post.tags.size > 0 %} [tags: {{ post.tags | join: ', ' }}]{% endif %}{% if post.subtitle %}: {{ post.subtitle | strip_html }}{% endif %}
+{%- endfor %}

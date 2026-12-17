@@ -1,0 +1,55 @@
+{%- assign site_url = '/' | absolute_url -%}
+{%- assign person_id = site_url | append: '#person' -%}
+{%- assign site_id = site_url | append: '#website' -%}
+{%- if page.path contains '_posts/' -%}
+  {%- assign ld_desc = page.subtitle | default: page.excerpt | strip_html | strip_newlines | strip | truncatewords: 40 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "headline": {{ page.title | strip_html | jsonify }},
+  "description": {{ ld_desc | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": "id",
+  "keywords": {{ page.tags | join: ', ' | jsonify }},
+  "image": {{ site.share-img | absolute_url | jsonify }},
+  "author": { "@id": {{ person_id | jsonify }} },
+  "publisher": { "@id": {{ person_id | jsonify }} },
+  "isPartOf": { "@id": {{ site_id | jsonify }} }
+}
+</script>
+{%- else -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.author | jsonify }},
+      "alternateName": "Kuli Kode",
+      "url": {{ site_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "image": {{ site.share-img | absolute_url | jsonify }},
+      "sameAs": [
+        "https://github.com/khairu-aqsara"
+      ]
+    },
+    {
+      "@type": "Blog",
+      "@id": {{ site_id | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ site_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "id",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    }
+  ]
+}
+</script>
+{%- endif %}

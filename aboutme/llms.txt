@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /aboutme/llms.txt
+sitemap: false
+---
+# About {{ site.title }}
+
+> Pages about the author and the blog. Use them to learn who writes {{ site.title }}, what "kuli-kode" means and how to get in touch.
+
+Back to the main index: [{{ '/llms.txt' | absolute_url }}]({{ '/llms.txt' | absolute_url }})
+
+## Pages
+
+- [About Me]({{ '/aboutme.md' | absolute_url }}): the meaning of "kuli" (laborer) and "kuli-kode" (code laborer), and why the blog exists
+- [Who Am I? The Journey of a Kuli-Kode]({{ '/2025-01-21-who-am-i.md' | absolute_url }}): the author's origin story
+- [Contact]({{ '/contact.md' | absolute_url }}): GitHub is the contact channel
+- [Privacy]({{ '/privacy.md' | absolute_url }}): what the site does and does not collect

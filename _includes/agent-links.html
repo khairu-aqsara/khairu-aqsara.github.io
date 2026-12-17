@@ -1,0 +1,11 @@
+{%- assign md_slug = page.url | split: '/' | last -%}
+{%- if page.url == '/' or page.url == '/index.html' -%}
+  <link rel="alternate" type="text/markdown" href="{{ '/index.md' | absolute_url }}">
+{%- elsif page.path contains '_posts/' -%}
+  <link rel="alternate" type="text/markdown" href="{{ md_slug | prepend: '/' | append: '.md' | absolute_url }}">
+{%- elsif page.path == 'aboutme.md' or page.path == 'contact.md' or page.path == 'privacy.md' -%}
+  <link rel="alternate" type="text/markdown" href="{{ page.path | prepend: '/' | absolute_url }}">
+{%- endif %}
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | absolute_url }}">
+  <link rel="ard" type="application/ai-catalog+json" href="{{ '/.well-known/ard.json' | absolute_url }}">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="{{ '/.well-known/ai-catalog.json' | absolute_url }}">
